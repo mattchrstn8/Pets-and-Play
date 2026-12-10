@@ -1,0 +1,204 @@
+/* ===== Theme colors: change these to restyle the whole site ===== */
+:root {
+  --cream: #fff6e4;
+  --mustard: #ffc43d;
+  --coral: #e8604c;
+  --teal: #146c6a;
+  --ink: #3b281c;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-x: hidden;
+  font-family: Nunito, system-ui, sans-serif;
+  color: var(--ink);
+  background-color: var(--cream);
+  /* soft polka dots */
+  background-image: radial-gradient(rgba(255,196,61,.35) 3px, transparent 4px);
+  background-size: 34px 34px;
+}
+body.locked { overflow: hidden; }
+
+h1, h2, h3 { font-family: Fredoka, system-ui, sans-serif; font-weight: 700; }
+.logo { font-size: clamp(2.2rem, 8vw, 4rem); color: var(--teal); margin: 0; }
+.amp { color: var(--coral); }
+.tagline { font-weight: 700; margin: .25rem 0 0; }
+.hint, footer { text-align: center; font-weight: 700; color: var(--teal); }
+
+.wag { display: inline-block; animation: wag 1.6s ease-in-out infinite; }
+@keyframes wag { 0%,100% { transform: rotate(-12deg); } 50% { transform: rotate(14deg); } }
+
+/* ===== Gallery ===== */
+.gallery { position: relative; max-width: 1240px; width: 100%; margin: 0 auto; }
+
+.track {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 38px 0 42px;           /* room for pins and swinging corners */
+  scrollbar-width: none;
+  cursor: grab;
+  overscroll-behavior-x: contain;
+}
+.track::-webkit-scrollbar { display: none; }
+.track.no-scroll { touch-action: pan-y; }   /* nothing to scroll: swipe only swings */
+.track.dragging { cursor: grabbing; user-select: none; }
+
+.lineup {
+  display: flex;
+  gap: clamp(18px, 3vw, 34px);
+  width: max-content;
+  margin: 0 auto;                 /* centers when all cards fit */
+  padding: 0 clamp(28px, 6vw, 64px);
+}
+
+/* ===== Pinned card ===== */
+.pin-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(220px, 68vw, 250px);
+}
+
+/* .swinger is rotated by JavaScript, pivoting around the pin */
+.swinger { height: 100%; transform-origin: 50% 4px; will-change: transform; }
+
+.card-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 14px 14px 18px;
+  text-align: left;
+  color: var(--ink);
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 6px 8px 0 var(--accent);
+  cursor: pointer;
+  transition: translate .25s, box-shadow .25s;
+}
+.card-btn img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--accent);
+  pointer-events: none;           /* stops the browser's image drag */
+}
+.card-btn h3 { font-size: 1.25rem; margin: 12px 0 4px; }
+.card-btn p { font-size: .92rem; line-height: 1.4; margin: 0; }
+.card-btn:focus-visible { outline: 4px solid var(--teal); outline-offset: 4px; }
+
+@media (hover: hover) {
+  .card-btn:hover { translate: 0 -8px; box-shadow: 8px 14px 0 var(--accent); }
+  .pin-card:hover .pin { animation: wiggle .5s ease-in-out; }
+}
+
+/* ===== Pushpin (pure CSS) ===== */
+.pin {
+  position: absolute;
+  z-index: 2;
+  top: -22px;
+  left: calc(50% - 15px);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: radial-gradient(circle at 35% 30%, #ffb3a6 0 12%, var(--coral) 30%);
+  pointer-events: none;
+}
+.pin::after {                     /* the needle */
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 10px;
+  width: 4px;
+  height: 11px;
+  background: var(--ink);
+  border-radius: 0 0 4px 4px;
+}
+@keyframes wiggle { 25% { transform: rotate(-22deg); } 60% { transform: rotate(18deg); } }
+
+/* ===== Arrows ===== */
+.nav-btn {
+  position: absolute;
+  z-index: 3;
+  top: 42%;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: var(--mustard);
+  color: var(--ink);
+  font: 700 2rem/1 Fredoka, sans-serif;
+  padding: 0 0 4px;
+}
+.nav-btn:disabled { opacity: 0; pointer-events: none; }
+.prev { left: 8px; }
+.next { right: 8px; }
+
+/* ===== Popup ===== */
+dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  width: min(680px, calc(100% - 24px));
+  max-width: none;
+  overflow: visible;
+}
+dialog::backdrop {                /* faded, blurred background */
+  background: rgba(45, 27, 16, .65);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.popup-box {
+  position: relative;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  background: var(--cream);
+  color: var(--ink);
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  padding: 16px;
+}
+dialog[open] .popup-box { animation: pop-in .35s cubic-bezier(.2, 1.5, .4, 1); }
+dialog.closing .popup-box { animation: pop-out .18s ease-in forwards; }
+@keyframes pop-in  { from { opacity: 0; transform: scale(.7) rotate(-4deg); } }
+@keyframes pop-out { to   { opacity: 0; transform: scale(.85); } }
+
+.popup-media img,
+.popup-media video {
+  display: block;
+  width: 100%;
+  height: min(52vh, 440px);
+  object-fit: contain;            /* never crops your GIF */
+  border-radius: 16px;
+  background: var(--accent);
+}
+.popup-text { padding: 14px 6px 2px; }
+.popup-text h2 { color: var(--teal); font-size: clamp(1.5rem, 5vw, 2rem); }
+.popup-text p { margin: 0; font-size: 1.05rem; }
+.close-btn {
+  position: absolute;
+  z-index: 2;
+  top: 24px;
+  right: 24px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: var(--coral);
+  color: #fff;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
