@@ -86,7 +86,7 @@ const DOGS = [
   },
   {
     name: "Hotdog",
-    photo: "img/hotdog2.jpg",        // <-- replace card photo
+    photo: "img/hotdog.jpeg",        // <-- replace card photo
     media: "img/nacho-play.svg",   // <-- replace popup GIF
     short: "Sock thief. No regrets whatsoever.",
     bio: "Nacho has never met a sock he didn't relocate. If one is missing, check under his bed.",
