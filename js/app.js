@@ -5,23 +5,31 @@
    ========================================================== */
 const DOGS = [
   {
-    name: "hotdog",
-    photo: "img/hotdog.jpeg",      // <-- replace, e.g. "img/biscuit.jpg"
-    media: "img/white-dog-shaking.gif", // <-- replace, e.g. "img/biscuit.gif"
+    name: "Dagul",
+    photo: "img/Dagul.jpg",      // <-- replace, e.g. "img/biscuit.jpg"
+    media: "img/biscuit-play.svg", // <-- replace, e.g. "img/biscuit.gif"
     short: "Professional snack inspector. Sits for cheese.",
     bio: "Biscuit can hear a wrapper from three rooms away. Hobbies include supervising dinner and looking underfed.",
     color: "#ffc43d"
   },
   {
-    name: "Mochi",
-    photo: "img/mochi.svg",        // <-- replace card photo
+    name: "Putol",
+    photo: "img/Putol.jpg",        // <-- replace card photo
     media: "img/mochi-play.svg",   // <-- replace popup GIF
     short: "Small, fluffy, and fully in charge.",
     bio: "Mochi runs this household with one head tilt. Naps are scheduled hourly and belly rubs are mandatory.",
     color: "#4fc3b5"
   },
   {
-    name: "Pepper",
+    name: "Tisoy",
+    photo: "img/Tisoy.jpg",       // <-- replace card photo
+    media: "img/pepper-play.svg",  // <-- replace popup GIF
+    short: "Zoomies champion, three years running.",
+    bio: "Pepper's top speed is 'where did she go?'. Best enjoyed with a squeaky ball and a clear hallway.",
+    color: "#e8604c"
+  },
+  {
+    name: "Bulilit",
     photo: "img/pepper.svg",       // <-- replace card photo
     media: "img/pepper-play.svg",  // <-- replace popup GIF
     short: "Zoomies champion, three years running.",
@@ -29,15 +37,15 @@ const DOGS = [
     color: "#e8604c"
   },
   {
-    name: "Waffles",
-    photo: "img/waffles.svg",      // <-- replace card photo
+    name: "Dagulna",
+    photo: "img/Dagulna.jpg",      // <-- replace card photo
     media: "img/waffles-play.svg", // <-- replace popup GIF
     short: "Collects sticks far bigger than himself.",
     bio: "Waffles believes every branch deserves a home. Doorways remain his greatest challenge.",
     color: "#9b8cf0"
   },
   {
-    name: "Luna",
+    name: "Dos",
     photo: "img/luna.svg",         // <-- replace card photo
     media: "img/luna-play.svg",    // <-- replace popup GIF
     short: "Gentle soul who talks to the moon.",
@@ -45,7 +53,15 @@ const DOGS = [
     color: "#8cc152"
   },
   {
-    name: "Nacho",
+    name: "Puti",
+    photo: "img/Puti.jpg",        // <-- replace card photo
+    media: "img/nacho-play.svg",   // <-- replace popup GIF
+    short: "Sock thief. No regrets whatsoever.",
+    bio: "Nacho has never met a sock he didn't relocate. If one is missing, check under his bed.",
+    color: "#f59e42"
+  },
+  {
+    name: "Neggi",
     photo: "img/nacho.svg",        // <-- replace card photo
     media: "img/nacho-play.svg",   // <-- replace popup GIF
     short: "Sock thief. No regrets whatsoever.",
@@ -54,12 +70,28 @@ const DOGS = [
   },
   {
     name: "Coco",
-    photo: "img/nacho.svg",        // <-- replace card photo
+    photo: "img/Coco.jpg",        // <-- replace card photo
     media: "img/nacho-play.svg",   // <-- replace popup GIF
     short: "Sock thief. No regrets whatsoever.",
     bio: "Nacho has never met a sock he didn't relocate. If one is missing, check under his bed.",
     color: "#f59e42"
-  }
+  },
+  {
+    name: "Mao mao",
+    photo: "img/Maomao.jpg",        // <-- replace card photo
+    media: "img/nacho-play.svg",   // <-- replace popup GIF
+    short: "Sock thief. No regrets whatsoever.",
+    bio: "Nacho has never met a sock he didn't relocate. If one is missing, check under his bed.",
+    color: "#f59e42"
+  },
+  {
+    name: "Hotdog",
+    photo: "img/Hotdog2.jpg",        // <-- replace card photo
+    media: "img/nacho-play.svg",   // <-- replace popup GIF
+    short: "Sock thief. No regrets whatsoever.",
+    bio: "Nacho has never met a sock he didn't relocate. If one is missing, check under his bed.",
+    color: "#f59e42"
+  },
 ];
 
 /* 2. Swing feel: tweak to taste */
@@ -223,7 +255,7 @@ next.addEventListener("click", () => go(1));
 window.addEventListener("resize", updateArrows);
 window.addEventListener("load", updateArrows);
 document.addEventListener("keydown", (e) => {
-  if (popup.open) return;
+  if (popup.open || !document.body.classList.contains("started")) return;
   if (e.key === "ArrowLeft") go(-1);
   if (e.key === "ArrowRight") go(1);
 });
@@ -266,4 +298,39 @@ popup.addEventListener("close", () => {
 });
 
 updateArrows();
-push(30); // welcome swing
+
+/* ---------- Start page ---------- */
+const startScreen = $("#start");
+const app = $("#app");
+
+// START: the start page zooms toward you and the gallery zooms in
+$("#startBtn").addEventListener("click", () => {
+  startScreen.classList.add("leaving");
+  app.inert = false;
+  app.classList.remove("app-hidden");
+  document.body.classList.add("started");
+  setTimeout(() => push(30), reduceMotion ? 0 : 500);          // welcome swing
+  setTimeout(() => (startScreen.hidden = true), reduceMotion ? 0 : 900);
+});
+
+// EXIT: browsers only let scripts close tabs that scripts opened.
+// If the close is blocked, show a friendly goodbye instead.
+$("#exitBtn").addEventListener("click", () => {
+  window.close();
+  setTimeout(() => {
+    $("#menu").hidden = true;
+    $("#bye").hidden = false;
+  }, 250);
+});
+$("#backBtn").addEventListener("click", () => {
+  $("#bye").hidden = true;
+  $("#menu").hidden = false;
+});
+// BACK: return from the gallery to the start screen
+$("#backToStart").addEventListener("click", () => {
+  document.body.classList.remove("started");
+  app.inert = true;
+  app.classList.add("app-hidden");
+  startScreen.hidden = false;
+  startScreen.classList.remove("leaving");
+});

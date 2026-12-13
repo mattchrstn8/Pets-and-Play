@@ -13,10 +13,35 @@
 </head>
 <body>
 
+  <!-- START PAGE: shown first. Start zooms into the gallery, Exit closes the tab. -->
+  <section id="start" aria-label="Welcome">
+    <div class="menu" id="menu">
+      <h1 class="logo big-logo">
+        <span class="wag" aria-hidden="true">🐾</span>
+        Stinky Paws Club
+      </h1>
+      <p class="tagline">The happiest dog gallery on the internet</p>
+      <div class="menu-buttons">
+        <button type="button" id="startBtn" class="menu-btn start-btn">Start</button>
+        <button type="button" id="exitBtn" class="menu-btn exit-btn">Exit</button>
+      </div>
+    </div>
+    <div class="menu" id="bye" hidden>
+      <h2 class="logo">Bye bye! 👋</h2>
+      <p class="tagline">Your browser kept this tab open, so you can close it yourself.</p>
+      <div class="menu-buttons">
+        <button type="button" id="backBtn" class="menu-btn start-btn">Back</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Whole gallery page: hidden (and inert) until Start is clicked -->
+  <div id="app" class="app-hidden" inert>
+    <button type="button" id="backToStart" class="back-btn">Back</button>
   <header class="container text-center pt-4 pt-md-5 px-3">
     <h1 class="logo">
       <span class="wag" aria-hidden="true">🐾</span>
-      Paws <span class="amp">&amp;</span> Play
+      Coco's <span class="amp">&amp;</span> Friends
     </h1>
     <p class="tagline">Swipe to make the pups swing. Tap one to say hello!</p>
   </header>
@@ -48,7 +73,9 @@
     </div>
   </dialog>
 
-  <footer class="text-center py-4">Made with love<span class="wag" aria-hidden="true">🦴</span> of kuya matmat</footer>
+  <footer class="text-center py-4">Made with <span class="wag" aria-hidden="true">🦴</span> and belly rubs</footer>
+
+  </div><!-- /#app -->
 
   <script src="js/app.js"></script>
 </body>
